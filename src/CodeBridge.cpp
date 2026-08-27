@@ -1,12 +1,13 @@
 #include "CodeBridge.h"
 
-#include <filesystem>
-#include <fstream>
-#include <sstream>
-#include <spdlog/spdlog.h>
+#include "ecs/MEcs.h"
 #include "CAssetRef.h"
 #include "CCode.h"
-#include "ecs/MEcs.h"
+
+#include <filesystem>
+#include <fstream>
+#include <spdlog/spdlog.h>
+#include <sstream>
 
 namespace rigkit {
 namespace CodeBridge {

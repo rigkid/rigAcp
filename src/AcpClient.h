@@ -5,8 +5,9 @@
 #include <string>
 #include <unordered_map>
 #include <vector>
-#include "ProcessStdio.h"
+
 #include "core/json.h"
+#include "ProcessStdio.h"
 
 namespace rigkit {
 
@@ -44,7 +45,7 @@ struct AcpConfigOption {
  * @brief Minimal ACP JSON-RPC client over stdio.
  * @details Advertise fs read/write; route those to CodeBridge. Permission
  * requests are queued for the UI (auto-allow reads when option kinds allow).
- * Launch any ACP agent binary via @ref setLaunch.
+ * Launch any ACP agent binary via `setLaunch`.
  */
 class AcpClient {
   public:

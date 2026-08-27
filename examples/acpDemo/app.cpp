@@ -1,17 +1,18 @@
 #include "app.h"
 
-#include "rendering/U_gladGlfw.h"
-#include <filesystem>
-#include <string>
-#include "CodeBridge.h"
-#include "core/RigKitEngine.h"
 #include "core/pack/MPack.h"
+#include "core/RigKitEngine.h"
 #include "core/util/AppPaths.h"
 #include "ecs/MEcs.h"
+#include "rendering/U_gladGlfw.h"
 #include "packs/rigAcp/src/rigAcp.h"
 #include "packs/rigComponent/src/rigComponent.h"
 #include "packs/rigImGui/src/rigImGui.h"
 #include "packs/rigSystems/src/rigSystems.h"
+#include "CodeBridge.h"
+
+#include <filesystem>
+#include <string>
 
 void AcpDemoApp::parseCommandLineArgs(const rigkit::CommandLineArgs& args) {
 	IApp::parseCommandLineArgs(args);
