@@ -33,7 +33,7 @@ struct AcpConfigChoice {
 	std::string name;
 };
 
-/** @brief ACP session config option — agents may advertise `model` after session/new. */
+/** @brief ACP session config option - agents may advertise `model` after session/new. */
 struct AcpConfigOption {
 	std::string id;
 	std::string name;
@@ -80,7 +80,7 @@ class AcpClient {
 	/** @brief Tear down process and session state. */
 	void stop();
 
-	/** @brief Drain stdout, handle agent→client requests. Call from Update. */
+	/** @brief Drain stdout, handle agent to client requests. Call from Update. */
 	void poll();
 
 	/** @brief Send user text as `session/prompt`. */

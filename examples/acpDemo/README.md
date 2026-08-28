@@ -1,6 +1,6 @@
 # acpDemo
 
-Example for **rigAcp** — registers the pack and exercises `CodeBridge` (`CCode` + disk round-trip).
+Example for **rigAcp** - registers the pack and exercises `CodeBridge` (`CCode` + disk round-trip).
 
 ```bash
 cmake -S examples/acpDemo -B examples/acpDemo/build

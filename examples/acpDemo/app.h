@@ -8,7 +8,7 @@ class AcpDemoApp : public rigkit::IApp {
 	AcpDemoApp() {
 		window().width = 800;
 		window().height = 480;
-		window().title = "rigAcp — acpDemo";
+		window().title = "rigAcp - acpDemo";
 	}
 
 	void parseCommandLineArgs(const rigkit::CommandLineArgs& args) override;

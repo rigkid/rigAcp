@@ -45,7 +45,7 @@ bool AcpDemoApp::runSmoke() {
 }
 
 void AcpDemoApp::setup() {
-	spdlog::info("acpDemo — CodeBridge smoke");
+	spdlog::info("acpDemo - CodeBridge smoke");
 	m_engine->setClearColor(0.10f, 0.11f, 0.14f, 1.0f);
 
 	auto* packs = m_engine->getPackManager();

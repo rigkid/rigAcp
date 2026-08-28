@@ -1,6 +1,6 @@
 # rigAcp
 
-[Agent Client Protocol](https://agentclientprotocol.com) client for RigKit — stdio JSON-RPC (`AcpClient`), process host (`ProcessStdio`), and ACP filesystem tools mapped onto `CCode` (`CodeBridge`).
+[Agent Client Protocol](https://agentclientprotocol.com) client for RigKit - stdio JSON-RPC (`AcpClient`), process host (`ProcessStdio`), and ACP filesystem tools mapped onto `CCode` (`CodeBridge`).
 
 No ImGui here. Hosts spawn an ACP agent via `AcpClient`.
 
@@ -21,7 +21,7 @@ client.setLaunch({
 client.start();
 // each Update:
 client.poll();
-client.prompt("…");
+client.prompt("...");
 ```
 
 `fs/read_text_file` / `fs/write_text_file` prefer matching `CCode::sourcePath` buffers and bump `epoch` so editors reload. Paths outside the launch `cwd` are rejected.

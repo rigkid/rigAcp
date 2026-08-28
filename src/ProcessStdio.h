@@ -7,7 +7,7 @@ namespace rigkit {
 
 /**
  * @brief Child process with stdin/stdout pipes for NDJSON ACP.
- * @details Handles stay in this type — never in portable ECS components.
+ * @details Handles stay in this type - never in portable ECS components.
  */
 class ProcessStdio {
   public:

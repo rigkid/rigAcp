@@ -79,7 +79,7 @@ bool AcpClient::start() {
 		return false;
 	}
 
-	emit(AcpTranscriptLine::Kind::System, "Starting ACP…");
+	emit(AcpTranscriptLine::Kind::System, "Starting ACP...");
 
 	json caps = {{"fs", {{"readTextFile", true}, {"writeTextFile", true}}}};
 	json params = {{"protocolVersion", 1},

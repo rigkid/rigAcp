@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "author": "Rigkid",
   "license": "MIT Rigkid Contributors",
-  "description": "Agent Client Protocol (ACP) client — stdio JSON-RPC + CCode filesystem bridge. Opt-in author tool.",
+  "description": "Agent Client Protocol (ACP) client - stdio JSON-RPC + CCode filesystem bridge. Opt-in author tool.",
   "dependencies": [
     {
       "name": "rigComponent",

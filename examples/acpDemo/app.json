@@ -2,8 +2,8 @@
   "name": "acpDemo",
   "version": "0.1.0",
   "license": "MIT",
-  "description": "rigAcp hero — CodeBridge CCode round-trip smoke",
-  "window": { "width": 800, "height": 480, "title": "rigAcp — acpDemo" },
+  "description": "rigAcp hero - CodeBridge CCode round-trip smoke",
+  "window": { "width": 800, "height": 480, "title": "rigAcp - acpDemo" },
   "dependencies": [
     { "name": "rigComponent", "url": "https://github.com/rigkid/rigComponent.git", "ref": "main" },
     { "name": "rigSystems", "url": "https://github.com/rigkid/rigSystems.git", "ref": "main" },
