@@ -1,5 +1,7 @@
 #pragma once
 
+#include <atomic>
+#include <functional>
 #include <string>
 #include <vector>
 
@@ -49,6 +51,29 @@ class ProcessStdio {
 	int m_stdoutRead = -1;
 #endif
 };
+
+/** @brief Outcome of runProcess. */
+struct ProcessRunResult {
+	bool started = false;	///< False when the executable could not be launched.
+	bool timedOut = false;	///< Killed because @p timeoutMs elapsed.
+	bool cancelled = false; ///< Killed because the cancel flag was set.
+	std::string output;		///< Everything the child wrote (stdout and stderr merged).
+};
+
+/**
+ * @brief Run a child to completion and capture its output. Blocks the calling thread.
+ * @details Usage: call from a worker thread, never from Update/Draw. Polls the child, forwards
+ * each new chunk to @p onOutput (worker thread), and kills it on timeout or when
+ * @p cancel becomes true. Does not expose the exit code - callers judge success by the
+ * artifact they asked for (an output file, a parsed line).
+ * @param timeoutMs <= 0 means no timeout.
+ * @param cancel Optional flag polled about every 20 ms.
+ */
+ProcessRunResult runProcess(const std::string& exe, const std::vector<std::string>& args,
+							const std::string& cwd = {}, int timeoutMs = 0,
+							const std::atomic<bool>* cancel = nullptr,
+							const std::function<void(const std::string&)>& onOutput = {},
+							const std::vector<std::pair<std::string, std::string>>& env = {});
 
 /**
  * @brief Resolve @p names on PATH (or absolute @p overridePath).

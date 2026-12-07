@@ -1,8 +1,10 @@
 #include "ProcessStdio.h"
 
+#include <chrono>
 #include <filesystem>
 #include <map>
 #include <spdlog/spdlog.h>
+#include <thread>
 
 #if defined(_WIN32)
 #ifndef WIN32_LEAN_AND_MEAN
@@ -77,6 +79,52 @@ std::string buildEnvBlockWin(const std::vector<std::pair<std::string, std::strin
 
 ProcessStdio::~ProcessStdio() {
 	stop();
+}
+
+ProcessRunResult runProcess(const std::string& exe, const std::vector<std::string>& args,
+							const std::string& cwd, int timeoutMs, const std::atomic<bool>* cancel,
+							const std::function<void(const std::string&)>& onOutput,
+							const std::vector<std::pair<std::string, std::string>>& env) {
+	ProcessRunResult result;
+	ProcessStdio proc;
+	if (!proc.start(exe, args, cwd, env)) {
+		return result;
+	}
+	result.started = true;
+
+	const auto begin = std::chrono::steady_clock::now();
+	auto drain = [&]() {
+		std::string chunk;
+		proc.readAvailable(chunk);
+		if (!chunk.empty()) {
+			result.output += chunk;
+			if (onOutput) {
+				onOutput(chunk);
+			}
+		}
+	};
+	while (proc.running()) {
+		drain();
+		if (cancel && cancel->load()) {
+			result.cancelled = true;
+			break;
+		}
+		if (timeoutMs > 0 &&
+			std::chrono::steady_clock::now() - begin > std::chrono::milliseconds(timeoutMs)) {
+			result.timedOut = true;
+			break;
+		}
+		std::this_thread::sleep_for(std::chrono::milliseconds(20));
+	}
+	// Output written just before the child exited: a fully buffered stdout is flushed at exit, so
+	// settle once and read again rather than trusting the first empty peek.
+	drain();
+	if (!result.cancelled && !result.timedOut) {
+		std::this_thread::sleep_for(std::chrono::milliseconds(50));
+		drain();
+	}
+	proc.stop();
+	return result;
 }
 
 #if defined(_WIN32)
